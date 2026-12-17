@@ -17,12 +17,15 @@ def student_list(request):
             | Q(roll_number__icontains=query)
         )
 
-    context = {
-        "students": students,
-        "total_students": Student.objects.count(),
-        "query": query,
-    }
-    return render(request, "student_list.html", context)
+    return render(
+        request,
+        "student_list.html",
+        {
+            "students": students,
+            "total_students": Student.objects.count(),
+            "query": query,
+        },
+    )
 
 
 def add_student(request):
@@ -37,7 +40,7 @@ def add_student(request):
 
     return render(
         request,
-        "student_form.html",
+        "add_student.html",
         {"form": form, "title": "Add Student"},
     )
 
@@ -56,7 +59,7 @@ def edit_student(request, student_id):
 
     return render(
         request,
-        "student_form.html",
+        "edit_student.html",
         {"form": form, "student": student, "title": "Edit Student"},
     )
 
@@ -66,7 +69,5 @@ def delete_student(request, student_id):
     student = get_object_or_404(Student, pk=student_id)
     student_name = student.student_name
     student.delete()
-
     messages.success(request, f"{student_name} was deleted.")
     return redirect("students:student_list")
-
